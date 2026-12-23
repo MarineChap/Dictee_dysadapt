@@ -25,6 +25,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // Registered by main.tsx, not when the app is framed in an article.
+      injectRegister: null,
       includeAssets: ['icons/*.png', 'fonts/*', 'tesseract/*'],
       manifest: {
         name: 'Dictadapt — aide à la dictée',

@@ -11,3 +11,11 @@ createRoot(document.getElementById('root')!).render(
     </HashRouter>
   </StrictMode>
 );
+
+// The offline copy weighs about 10 MB (OCR model): a reader who only sees the
+// example dictation framed in a DysAdapt article must not download it.
+if (import.meta.env.PROD && 'serviceWorker' in navigator && window.self === window.top) {
+  window.addEventListener('load', () => {
+    void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`);
+  });
+}

@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import ModeEleve from '../ModeEleve';
 import { clearProgress, getProgress, saveDictation } from '@/lib/db';
+import { EXAMPLE_DICTATION } from '@/lib/example';
 import type { Dictation } from '@/lib/types';
 
 const SEGMENTS = ['Le petit chat', 'dormait sur le fauteuil,', 'près de la fenêtre.'];
@@ -66,6 +67,23 @@ beforeEach(async () => {
 });
 
 describe('Mode élève', () => {
+  it('plays the example of the blog without saving anything', async () => {
+    render(
+      <MemoryRouter initialEntries={['/eleve/exemple']}>
+        <Routes>
+          <Route path="/eleve/exemple" element={<ModeEleve example={EXAMPLE_DICTATION} />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    const total = EXAMPLE_DICTATION.segments.length;
+    const buttons = screen.getAllByRole('button', { name: /Écouter la partie/ });
+    expect(buttons).toHaveLength(total);
+    await userEvent.click(buttons[0]);
+    expect(await screen.findByText(`1 sur ${total} écoutée`)).toBeInTheDocument();
+    expect((await getProgress(EXAMPLE_DICTATION.id)).listened).toEqual([]);
+    expect(screen.queryByRole('button', { name: 'Quitter la dictée' })).toBeNull();
+  });
+
   it('shows one numbered button per part', async () => {
     renderPupilScreen();
     expect(await screen.findByText('Partie 1')).toBeInTheDocument();

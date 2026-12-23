@@ -22,8 +22,11 @@ import type { Dictation } from '@/lib/types';
  * and the pupil's progress come from the account instead of this device:
  * through the teacher's session when one is signed in (previewing the locker),
  * else with the student's access code.
+ *
+ * `example`: the dictation shown in DysAdapt's blog, with no account and
+ * nothing saved.
  */
-export default function ModeEleve() {
+export default function ModeEleve({ example }: { example?: Dictation }) {
   const { id, assignmentId } = useParams<{ id: string; assignmentId: string }>();
   const navigate = useNavigate();
   // Set when the dictation comes from a student's locker in DysAdapt.
@@ -32,7 +35,7 @@ export default function ModeEleve() {
   // A student without a working code on this device (renewed, expired, forgotten).
   const [needsCode, setNeedsCode] = useState(false);
 
-  const [dictation, setDictation] = useState<Dictation | null>(null);
+  const [dictation, setDictation] = useState<Dictation | null>(example ?? null);
   const [notFound, setNotFound] = useState(false);
   const [listened, setListened] = useState<Set<string>>(new Set());
   const [speakingId, setSpeakingId] = useState<string | null>(null);
@@ -157,7 +160,8 @@ export default function ModeEleve() {
   }
 
   function keepProgress(heard: string[]) {
-    if (!dictation) return;
+    // The example starts afresh for every reader: nothing is saved.
+    if (!dictation || example) return;
     if (assignmentId) {
       // Best effort: the parts stay green on screen even if the save fails.
       if (source) void savePupilProgress(assignmentId, heard, source).catch(() => undefined);
@@ -170,7 +174,7 @@ export default function ModeEleve() {
     if (!dictation) return;
     stop();
     setListened(new Set());
-    if (assignmentId) keepProgress([]);
+    if (assignmentId || example) keepProgress([]);
     else await clearProgress(dictation.id);
   }
 
@@ -232,7 +236,12 @@ export default function ModeEleve() {
           <h1 className="flex-1 min-w-0 text-center text-lg font-bold text-foreground truncate">
             {dictation.title}
           </h1>
-          <IconButton icon={ArrowLeft} label="Quitter la dictée" onClick={leave} />
+          {/* The example has nowhere to go back to: it sits in an article. */}
+          {example ? (
+            <span className="size-11" aria-hidden="true" />
+          ) : (
+            <IconButton icon={ArrowLeft} label="Quitter la dictée" onClick={leave} />
+          )}
         </div>
       </header>
 
