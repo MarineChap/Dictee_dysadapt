@@ -81,7 +81,8 @@ describe('Mode élève', () => {
     await userEvent.click(buttons[0]);
     expect(await screen.findByText(`1 sur ${total} écoutée`)).toBeInTheDocument();
     expect((await getProgress(EXAMPLE_DICTATION.id)).listened).toEqual([]);
-    expect(screen.queryByRole('button', { name: 'Quitter la dictée' })).toBeNull();
+    // Opened on its own, it leads to the tool.
+    expect(screen.getByRole('button', { name: 'Quitter la dictée' })).toBeInTheDocument();
   });
 
   it('shows one numbered button per part', async () => {

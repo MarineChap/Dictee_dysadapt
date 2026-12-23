@@ -236,8 +236,8 @@ export default function ModeEleve({ example }: { example?: Dictation }) {
           <h1 className="flex-1 min-w-0 text-center text-lg font-bold text-foreground truncate">
             {dictation.title}
           </h1>
-          {/* The example has nowhere to go back to: it sits in an article. */}
-          {example ? (
+          {/* Framed in an article, the example has nowhere to go back to. */}
+          {example && window.self !== window.top ? (
             <span className="size-11" aria-hidden="true" />
           ) : (
             <IconButton icon={ArrowLeft} label="Quitter la dictée" onClick={leave} />
