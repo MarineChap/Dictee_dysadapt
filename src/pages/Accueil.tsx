@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { nanoid } from 'nanoid';
 import PageShell from '@/components/PageShell';
+import PresentationDictadapt from '@/components/PresentationDictadapt';
 import ConfirmDialog from '@/components/ConfirmDialog';
 import {
   Button,
@@ -298,6 +299,8 @@ export default function Accueil() {
           </p>
         </Card>
       )}
+
+      {!loading && !error && !account && dictations.length === 0 && <PresentationDictadapt />}
 
       {!loading && !error && dictations.length > 0 && (
         <div className="grid gap-4 sm:grid-cols-2">

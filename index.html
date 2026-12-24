@@ -10,7 +10,9 @@
     />
     <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
     <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-    <title>Dictadapt</title>
+    <title>Dictadapt : la dictée adaptée, partie par partie | DysAdapt</title>
+    <!-- One address for Google, whatever the variant it reached (/dictee/index.html…) -->
+    <link rel="canonical" href="https://dysadapt.com/dictee/" />
     <script>
       // Applied before first paint so the page never flashes the wrong theme.
       try {
@@ -26,6 +28,17 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- For robots that do not run JavaScript; keep in line with PresentationDictadapt.tsx -->
+    <noscript>
+      <h1>Dictadapt, la dictée à son rythme</h1>
+      <p>
+        L'enseignant ou le parent photographie la dictée, vérifie le texte reconnu, et l'outil le
+        découpe en petites parties. L'élève écoute chaque partie autant de fois qu'il veut, puis
+        écrit.
+      </p>
+      <p>Dictadapt a besoin de JavaScript pour fonctionner.</p>
+      <p><a href="https://dysadapt.com">Découvrir DysAdapt</a></p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

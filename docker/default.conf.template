@@ -43,10 +43,12 @@ server {
         proxy_set_header Host $host;
     }
 
-    # HashRouter keeps every route behind `#`, so this only catches a reload on
-    # the app root — but the PWA precache and navigate fallback need it there.
+    # HashRouter keeps every route behind `#`: the app has one page, the root.
+    # Any other path is a real 404 — answering index.html there gave Google
+    # endless copies of the page. (Offline, the service worker has its own
+    # navigate fallback, in the browser.)
     location / {
-        try_files $uri $uri/ /index.html;
+        try_files $uri $uri/ =404;
     }
 
     # The Tesseract model ships pre-compressed (fra.traineddata.gz) and
